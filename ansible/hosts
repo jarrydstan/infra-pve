@@ -1,0 +1,11 @@
+[main]
+vm-terraform-test
+
+[virtualmachine]
+ubuntu
+
+[nvidia]
+media
+
+[proxmox]
+lenovo

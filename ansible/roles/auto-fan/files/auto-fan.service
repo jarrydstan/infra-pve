@@ -1,0 +1,12 @@
+[Unit]
+Description=IPMI Manager Service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/auto-fan
+ExecStart=/usr/bin/python3 /opt/auto-fan/ipmi_manager.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

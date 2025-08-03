@@ -1,0 +1,5 @@
+- name: Ensure auto-fan is started and enabled at boot
+  ansible.builtin.systemd_service:
+    name: auto-fan
+    state: restarted
+    enabled: true

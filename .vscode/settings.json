@@ -1,0 +1,9 @@
+{
+  "ansible.python.interpreterPath": "/Users/jarrydstanbrook/Documents/iac/infra-pve-3/.venv/bin/python",
+  "yaml.schemas": {
+    "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks": [
+      "file:///Users/jarrydstanbrook/Documents/iac/infra-pve-3/ansible/essentials/handlers/main.yaml",
+      "file:///Users/jarrydstanbrook/Documents/iac/infra-pve-3/ansible/roles/essentials/tasks/packages.yaml"
+    ]
+  }
+}

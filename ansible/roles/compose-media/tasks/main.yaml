@@ -1,0 +1,7 @@
+- name: Add media compose file
+  ansible.builtin.copy:
+    src: files/docker-compose-media.yml
+    dest: /root/docker-compose-media.yml
+    owner: root
+    group: root
+    mode: "644"

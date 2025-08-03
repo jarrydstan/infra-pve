@@ -1,0 +1,28 @@
+# - name: Main
+#   hosts: main
+#   become: true
+#   roles:
+#     - hostname
+#     - essentials
+#     - security
+#     - sysctl
+#     - certbot
+#     - docker
+#     - lxc
+# - name: Ubuntu devices
+#   hosts: virtualmachine
+#   become: true
+#   roles:
+#     - nvidia
+#     - auto-fan
+
+# - name: Nvidia device
+#   hosts: nvidia
+#   become: true
+#   roles:
+#     - auto-fan
+#     - nvidia
+- name: Proxmox media
+  hosts: proxmox
+  roles:
+    - media-backup

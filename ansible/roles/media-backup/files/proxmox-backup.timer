@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Proxmox Backup Daily
+
+[Timer]
+OnCalendar=*-*-* 23:00:00
+Persistent=true
+Unit=proxmox-backup.service
+
+[Install]
+WantedBy=timers.target

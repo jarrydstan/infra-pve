@@ -1,0 +1,54 @@
+- name: Install auto-fan list of packages
+  ansible.builtin.apt:
+    update_cache: true
+    pkg:
+      - ipmitool
+      - python3-pynvml
+      - python3-yaml
+
+- name: Create directory if it does not exist
+  ansible.builtin.file:
+    path: /opt/auto-fan
+    state: directory
+    mode: "744"
+
+- name: Copy auto-fan service file
+  ansible.builtin.copy:
+    src: files/auto-fan.service
+    dest: /lib/systemd/system/auto-fan.service
+    owner: root
+    group: root
+    mode: "644"
+  notify: Ensure auto-fan is started and enabled at boot
+
+- name: Copy HR650X file
+  ansible.builtin.copy:
+    src: auto-fan/HR650X.yaml
+    dest: /opt/auto-fan/HR650X.yaml
+    owner: root
+    group: root
+    mode: "744"
+    force: false
+  notify: Ensure auto-fan is started and enabled at boot
+
+- name: Copy ipmi_manager.py file
+  ansible.builtin.copy:
+    src: auto-fan/ipmi_manager.py
+    dest: /opt/auto-fan/ipmi_manager.py
+    owner: root
+    group: root
+    mode: "744"
+  notify: Ensure auto-fan is started and enabled at boot
+# create empty log file if it doesnt exist in the /opt/auto-fan folder called ipmi_manager.log
+- name: Create empty log file
+  ansible.builtin.file:
+    path: /opt/auto-fan/ipmi_manager.log
+    state: touch
+    mode: "755"
+    owner: root
+
+- name: Replace placeholder password with encrypted password
+  ansible.builtin.replace:
+    path: /opt/auto-fan/HR650X.yaml
+    regexp: "auto_fan_ipmi_password"
+    replace: "{{ auto_fan_ipmi_password }}"

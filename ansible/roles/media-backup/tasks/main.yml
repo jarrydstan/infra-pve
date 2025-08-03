@@ -1,0 +1,55 @@
+- name: Install python3 list of packages
+  ansible.builtin.apt:
+    update_cache: true
+    pkg:
+      - python3-requests
+
+- name: Create directory if it does not exist
+  ansible.builtin.file:
+    path: /opt/proxmox-backup
+    state: directory
+    mode: "644"
+
+- name: Copy backup script
+  ansible.builtin.copy:
+    src: files/backup.py
+    dest: /opt/proxmox-backup/backup.py
+    owner: root
+    group: root
+    mode: "744"
+
+- name: Copy backup script
+  ansible.builtin.copy:
+    src: files/.api_key
+    dest: /opt/proxmox-backup/.api_key
+    owner: root
+    group: root
+    mode: "600"
+- name: Copy proxmox systemd service
+  ansible.builtin.copy:
+    src: files/proxmox-backup.service
+    dest: /etc/systemd/system/proxmox-backup.service
+    owner: root
+    group: root
+    mode: "744"
+
+- name: Copy proxmox system timer
+  ansible.builtin.copy:
+    src: files/proxmox-backup.timer
+    dest: /etc/systemd/system/proxmox-backup.timer
+    owner: root
+    group: root
+    mode: "744"
+
+- name: Ensure proxmox-backup service is enabled and enabled at boot
+  ansible.builtin.systemd_service:
+    name: proxmox-backup.service
+    state: restarted
+    daemon_reload: true
+    enabled: true
+- name: Ensure proxmox-backup timer is started and enabled at boot
+  ansible.builtin.systemd_service:
+    name: proxmox-backup.timer
+    state: restarted
+    daemon_reload: true
+    enabled: true

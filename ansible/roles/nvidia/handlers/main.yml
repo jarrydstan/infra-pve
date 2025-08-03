@@ -1,0 +1,7 @@
+- name: Update initramfs after blacklist
+  ansible.builtin.command: update-initramfs -u
+  changed_when: true
+
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true

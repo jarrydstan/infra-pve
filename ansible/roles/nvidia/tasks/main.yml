@@ -1,0 +1,58 @@
+- name: Ensure GnuPG is installed
+  ansible.builtin.apt:
+    name: gnupg
+    state: present
+    update_cache: true
+
+- name: Download NVIDIA GPG key
+  ansible.builtin.get_url:
+    url: "https://nvidia.github.io/libnvidia-container/gpgkey"
+    dest: "/tmp/nvidia-gpgkey"
+    mode: "0644"
+
+- name: Convert NVIDIA GPG key to keyring format
+  ansible.builtin.command:
+    cmd: "gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg /tmp/nvidia-gpgkey"
+    creates: "/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg"
+
+- name: Create NVIDIA Container Toolkit repository file
+  ansible.builtin.copy:
+    dest: "/etc/apt/sources.list.d/nvidia-container-toolkit.list"
+    content: |
+      deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /
+    mode: "0644"
+  notify: Update APT package cache
+
+- name: Install nvidia packages
+  ansible.builtin.apt:
+    pkg:
+      # - nvidia-utils-550-server
+      - nvidia-cuda-toolkit
+      # - nvidia-driver-550-server
+      - nvidia-container-toolkit
+      - nvidia-smi
+
+- name: Load the NVIDIA kernel module
+  ansible.builtin.modprobe:
+    name: nvidia
+    state: present
+
+- name: Create blacklist for nouveau driver
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/blacklist-nouveau.conf
+    content: |
+      blacklist nouveau
+      options nouveau modeset=0
+    mode: "0644"
+  notify: Update initramfs after blacklist
+
+- name: Configure NVIDIA container runtime
+  ansible.builtin.command: nvidia-ctk runtime configure --runtime=docker
+  when: docker_installed | default(false)
+  changed_when: true
+
+- name: Ensure NVIDIA persistence daemon is running
+  ansible.builtin.systemd:
+    name: nvidia-persistenced
+    state: started
+    enabled: true
