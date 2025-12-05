@@ -4,6 +4,9 @@ terraform {
       source  = "Telmate/proxmox"
       version = "3.0.2-rc06"
     }
+    bpg = {
+      source = "bpg/proxmox"
+    }
   }
 }
 variable "pm_api_token_secret" {}
@@ -27,4 +30,8 @@ provider "proxmox" {
   pm_api_url          = var.pm_api_url
   pm_api_token_secret = var.pm_api_token_secret
   pm_api_token_id     = var.pm_api_token_id
+}
+provider bpg {
+  endpoint = var.pm_api_url
+  api_token = join("=",[var.pm_api_token_id,var.pm_api_token_secret])
 }
