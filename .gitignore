@@ -196,7 +196,7 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 *.cfg
-
+!tofu/*.example.tfvars
 # Ignore override files as they are usually used to override resources locally and so
 # are not checked in
 override.tf
