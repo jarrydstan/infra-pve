@@ -1,16 +1,17 @@
 #cloud-config
-
 users:
   - name: jarryd
     groups: [adm, wheel]
     shell: /bin/bash
+    passwd: ${password}
     ssh_authorized_keys:
       - ${ssh_key}
     sudo: ["ALL=(ALL) NOPASSWD:ALL"]
-
+hostname: ${hostname}
 runcmd:
   - apt update
   - apt install qemu-guest-agent dnsutils nano
+  - systemctl enable qemu-guest-agent
   - systemctl start qemu-guest-agent
   - curl -fsSL https://tailscale.com/install.sh | sh
   - [
