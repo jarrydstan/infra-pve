@@ -1,5 +1,9 @@
 {
   "ansible.python.interpreterPath": "/Users/jarrydstanbrook/Documents/iac/infra-pve-3/.venv/bin/python",
+  "files.associations": {
+    "*.hujson": "jsonc",
+    "*.tftpl": "opentofu"
+  },
   "yaml.schemas": {
     "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks": [
       "file:///Users/jarrydstanbrook/Documents/iac/infra-pve-3/ansible/essentials/handlers/main.yaml",
