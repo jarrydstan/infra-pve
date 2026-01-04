@@ -1,6 +1,9 @@
+resource "tls_private_key" "ubuntu_vm_key" {
+  algorithm = "ED25519"
+}
 resource "local_file" "ubuntu-cloud-init-cfg" {
   content = templatefile("${path.module}/cloud-init/pve0.tftpl", {
-    ssh_key            = file("~/.ssh/id_ed25519.pub"),
+    ssh_key            = tls_private_key.ubuntu_vm_key.public_key_openssh,
     domain             = var.vm_domain,
     tailscale_auth_key = var.tailscale_auth_key,
     password           = random_password.ubuntu_vm_password.bcrypt_hash,
@@ -94,14 +97,22 @@ resource "proxmox_virtual_environment_vm" "gitlab-runner" {
   }
 
   serial_device {}
-  provisioner "local-exec" {
-    command = <<EOT
-    ssh-keygen -R 192.168.1.122
-    ssh-keyscan -H 192.168.1.122 >> ~/.ssh/known_hosts
-    EOT
-  }
 }
+resource "local_file" "ansible_inventory" {
+  filename = "${path.root}/../ansible/inventory/hosts.ini"
 
+  content = templatefile(
+    "${path.module}/inventory/hosts.ini.tftpl",
+    {
+      vms = local.gitlab_runners
+      ubuntu_vm_key = local_sensitive_file.ubuntu_vm_key.filename
+    }
+  )
+}
+resource "local_sensitive_file" "ubuntu_vm_key" {
+  content = tls_private_key.ubuntu_vm_key.private_key_openssh
+  filename = pathexpand("~/.ssh/gitlab_runner_key")
+}
 resource "random_password" "ubuntu_vm_password" {
   length           = 16
   override_special = "_%@"

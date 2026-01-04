@@ -1,0 +1,7 @@
+---
+- name: Setup GitLab Runners
+  hosts: gitlab_runners
+  become: true
+
+  roles:
+    - gitlab_runner

@@ -1,0 +1,10 @@
+gitlab_runner_version: latest
+gitlab_runner_gitlab_url: "https://git.jarryd.cc"
+gitlab_runner_executor: docker
+gitlab_runner_tags:
+  - docker
+  - self-hosted
+gitlab_runner_docker_image: alpine:latest
+gitlab_runner_docker_privileged: true
+gitlab_runner_concurrent: 2
+gitlab_runner_registration_token: "glrt-2nM07baB8nkVa5jKskjAyG86MQpwOjEKdDozCnU6Mg8.01.171i1pmvt"

@@ -37,4 +37,13 @@ locals {
       )
     }
   }
+  gitlab_runners = {
+    for name, vm in proxmox_virtual_environment_vm.gitlab-runner :
+    name => {
+      hostname = name
+      ipv4     = vm.ipv4_addresses[1]
+      ipv6     = vm.ipv6_addresses[1]
+      role     = vm.tags
+    }
+  }
 }
